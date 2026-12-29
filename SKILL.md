@@ -206,3 +206,33 @@ Behaviour rules held in evals; source access is the constraint. Rules:
 - **Phone not found:** say so, give the venue's other contact route
   (operator page, mini-programme, front desk), and never fill a
   number from memory without labelling it as from the user's records.
+
+## Transport integrations (verified)
+
+Three complementary sources; use in this order for mainland
+transport: plan with Ctrip Wendao, price-check with Fliggy,
+verify trains on 12306 before buying.
+
+1. **Ctrip Wendao API** — natural-language query (hotels, flights,
+   trains, tickets, itineraries). POST
+   https://wendao-skill-prod.ctrip.com/skill/query with
+   {"query": "...", "source": "<agent>"}; Markdown answer.
+   Token from ctrip.com/wendao/openclaw (personal account, Beta);
+   documented placement is JSON body, vault header injection may
+   not authenticate, API also answers without token (rate-limit
+   risk). Read-only, grade `reported`.
+2. **Fliggy FlyAI CLI** — official @fly-ai/flyai-cli, structured
+   search with real prices and booking links. Audit before
+   installing. Trial mode masks prices. Raw key signing breaks
+   vault surrogate injection (401); plaintext key in
+   ~/.flyai/config.json (chmod 600) only with explicit user
+   approval, revocable in console. Never ask key in chat.
+3. **12306 no-login query** — browser: open leftTicket/init for
+   cookies, probe queryZ for current endpoint name, query
+   trains/remaining tickets, filter same-city stations.
+   Availability indices (verify per response): 26=无座,
+   30=二等座, 31=一等座, 32=商务座; 有=>20, number=exact,
+   无=sold out, blank=not offered. Embedded price/count string
+   in each row carries fares even when fare endpoint is empty.
+   Grade trains/times/availability `verified` at query time;
+   state query time. Buying stays with user's own account.
