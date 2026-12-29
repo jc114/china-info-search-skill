@@ -39,3 +39,5 @@ explicit evidence grades and unverified-item handling.
 ## License
 
 MIT. See `LICENSE`.
+
+Translations: [繁體中文 SETUP](docs/zh-Hant/SETUP.md) · [繁體中文 SKILL](docs/zh-Hant/SKILL.md) · [简体中文 SETUP](docs/zh-Hans/SETUP.md) · [简体中文 SKILL](docs/zh-Hans/SKILL.md)
