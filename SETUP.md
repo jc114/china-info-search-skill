@@ -118,7 +118,24 @@ pretending access exists.
 3. Verify: account page, order history, and product search with
    prices load. Buying requires explicit go-ahead with total.
 
-## 5. What stays unavailable
+## 5. Ctrip Wendao API (hotels, flights, trains)
+
+1. User logs in at ctrip.com/wendao/openclaw with a personal Ctrip
+   account and applies for an API token (Beta, limited quota).
+2. User enters the token into the secure credential store. The
+   documented token placement is the JSON body; vaults that inject
+   via header/query cannot place it there — send it as a bearer
+   header anyway and note the API also answers without a token
+   (rate-limit risk). Never put the token in chat or files.
+3. Helper: POST https://wendao-skill-prod.ctrip.com/skill/query
+   with JSON {"query": "<full natural-language question with
+   city/date/people/budget>", "source": "<agent name>"}.
+   Response is Markdown. Read-only: no booking, payment, orders.
+4. Verify with a real query (e.g. tomorrow's trains between two
+   cities) and confirm times/prices return. Treat results as
+   `reported` until cross-checked for booking decisions.
+
+## 6. What stays unavailable
 
 - 12306 ticket buying/refunds (identity verification is the
   user's), Alipay / WeChat Pay and mini-programmes, phone calls
@@ -127,7 +144,7 @@ pretending access exists.
   or the user, and verify any claimed result with evidence
   (see SKILL.md).
 
-## 6. After setup
+## 7. After setup
 
 - Record dated results in `references/platform-access-notes.md`:
   what was actually read, what blocked, what remains unverified.
