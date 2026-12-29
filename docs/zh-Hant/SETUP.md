@@ -56,13 +56,27 @@
 2. 向用戶攞碼。如果自動入碼失敗，用戶可以喺即時瀏覽器重新輸入。
 3. 驗證：帳戶頁、訂單記錄同產品搜尋連價錢載入到。購買需要明確同意連總額。
 
-## 5. 仍然唔可用嘅
+## 5. 攜程問道 API（酒店、機票、火車）
+
+1. 用戶用個人攜程帳戶登入 ctrip.com/wendao/openclaw，申請 API token（Beta，配額有限）。
+2. 用戶將 token 輸入安全憑證儲存庫。文件寫明 token 放置位置係 JSON body；用 header/query 注入嘅保險庫放唔到嗰度 — 照用 bearer header 發送，並注意 API 冇 token 都會答（有限流風險）。永遠唔好將 token 放入對話或者檔案。
+3. Helper：POST https://wendao-skill-prod.ctrip.com/skill/query，JSON 係 {"query": "<完整自然語言問題，包含城市／日期／人數／預算>", "source": "<agent 名稱>"}。回應係 Markdown。只讀：冇預訂、付款、訂單。
+4. 用真實查詢驗證（例如聽日兩個城市之間嘅火車），確認時間／價錢有返。做預訂決定之前交叉核查，結果先當 `reported`。
+
+## 6. 12306 火車（免登入）同飛豬 FlyAI
+
+12306：查詢唔需要帳戶。喺 agent 瀏覽器開 kyfw.12306.cn/otn/leftTicket/init 攞 cookies，呼叫探測 /otn/leftTicket/queryZ 了解現行查詢 endpoint 名稱（會變；永遠唔好寫死），然後用日期＋官方 station_name.js 嘅車站代碼查詢火車／餘票。過濾同城車站。票價 endpoint 可能返空；票價由攜程問道攞。買票永遠留返俾用戶自己嘅 12306 帳戶。尊重 IP 限流。
+
+飛豬：官方 FlyAI CLI（@fly-ai/flyai-cli）。安裝之前審計套件。冇 key 就用體驗模式，價錢會被遮住。喺 flyai.open.fliggy.com 申請 key（淘寶登入）。警告：FlyAI 簽名需要原始 key，所以保險庫 surrogate 注入會以 401 失敗。選擇：體驗模式，或者 — 只有用戶喺解釋風險之後明確批准 — 將明文 key 放喺 ~/.flyai/config.json 並 chmod 600，可以喺控制台刪 key 撤銷。永遠唔好喺對話要求 key；經安全輸入或者檔案上傳接收，然後刪走上傳檔案。
+
+## 7. 仍然唔可用嘅
 
 - 12306 買票／退票（身份驗證係用戶嘅）、支付寶／微信支付同小程序、打電話去場地、即時排隊／枱位供應。
 - 嗰啲情況，準備 copy-paste 交接 prompt 俾本地 AI 或者用戶，並用證據驗證任何聲稱結果（見 SKILL.md）。
 
-## 6. 設定之後
+## 8. 設定之後
 
 - 將有日期嘅結果記錄喺 `references/platform-access-notes.md`：實際讀到咩、咩封住、咩仍然未核實。記錄入面唔好有個人資料。
 - Session 會過期。重新登入需要用戶新短訊碼；呢個係正常，唔係設定失敗。
+
 
