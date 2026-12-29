@@ -10,11 +10,12 @@ explicit evidence grades and unverified-item handling.
 
 1. Read `SKILL.md` — the research method, source hierarchy,
    workflow, evidence grading and platform access matrix.
-2. Read `SETUP.md` — how to replicate the platform setup (Amap API
-   connector, browser logins for Dianping / Meituan / Taobao) with
-   the least human intervention. Human help is only needed for SMS
-   codes, identity-verification questions and entering API keys into
-   a secure credential store.
+2. Read `SETUP.md` — prerequisites to explain to the user first
+   (mainland mobile number for SMS codes, existing platform
+   accounts, Alipay for Amap verification, a secure credential
+   store, a persistent agent browser), then how to replicate the
+   platform setup (Amap API connector, browser logins for
+   Dianping / Meituan / Taobao) with the least human intervention.
 3. Run `evals/cases.md` against your setup to verify behaviour.
 4. Log dated access results in
    `references/platform-access-notes.md`.

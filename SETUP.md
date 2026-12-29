@@ -5,6 +5,46 @@ human only for what only they can do: SMS codes, identity questions,
 and entering secrets into a secure credential store. Never ask for
 passwords or API keys in chat. Never store secrets in files or git.
 
+## Before you start: explain prerequisites to the user
+
+Do not start setup silently. First explain, in plain language, what
+makes this work well, what is optional, and what happens without
+each item. Then let the user choose how far to go. Use this table:
+
+| Prerequisite | Why it helps | Without it |
+|---|---|---|
+| Mainland China mobile number (+86) that can receive SMS | Dianping, Meituan and Taobao logins all verify by SMS to a mainland number; Hong Kong / overseas numbers often never receive the code | No logged-in Dianping/Meituan/Taobao. Research falls back to web search and official pages, evidence capped at `reported` |
+| Existing Dianping/Meituan and Taobao accounts on that number | Identity checks ask about past purchases, related addresses, or the verified real name — only an account with history can pass smoothly | New accounts may face stricter checks; some content stays gated |
+| Alipay account (for Amap real-name verification) | Fastest path to Amap personal-developer verification via face check | Try other verification routes or an Amap support ticket; eligibility varies by residence |
+| A secure credential store the agent can use (vault / secret manager) | API keys and passwords must be entered once, stored encrypted, and injected at call time — never in chat or files | Do not proceed with API/login setup; there is no safe place for secrets |
+| A browser the agent can drive, with a persistent profile | Login sessions for Dianping/Meituan/Taobao live in the browser profile and are reused | Every lookup needs fresh login; much more human intervention |
+| The user available for a few minutes during setup | SMS codes expire quickly; identity questions need the account owner | Setup stalls half-way; schedule it when the user is present |
+
+How to explain it (adapt, keep it short):
+
+> "To research mainland places properly I use Amap, Dianping,
+> Meituan and Taobao directly. That works best if you have a
+> mainland mobile number for SMS login codes, accounts on those
+> platforms, and Alipay for Amap verification. Setup takes a few
+> minutes with you present: you will receive a few SMS codes and
+> answer identity questions only you can answer, and enter one
+> API key into a secure form — never in chat. Without a mainland
+> number I can still research, but evidence quality drops and I
+> will label it as such. Shall we set up all of it, or start with
+> Amap only?"
+
+Offer tiers: (1) Amap API only — addresses, routes, parking;
+(2) + Dianping — restaurant hours/prices/reviews; (3) + Meituan
+and Taobao — group-buy deals, product prices, orders. Each tier
+is independently useful; do not block tier 1 on tier 3.
+
+During setup, narrate each step before it happens ("a code is
+being sent to your mainland number now"), relay identity
+questions exactly, and confirm each platform works before moving
+to the next. If a prerequisite is missing, say what quality is
+lost and continue with the fallback rules in SKILL.md instead of
+pretending access exists.
+
 ## 1. Amap API connector (do this first — highest value)
 
 1. Ask the user to register at https://lbs.amap.com/ and complete
