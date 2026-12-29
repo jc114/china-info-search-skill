@@ -135,7 +135,28 @@ pretending access exists.
    cities) and confirm times/prices return. Treat results as
    `reported` until cross-checked for booking decisions.
 
-## 6. What stays unavailable
+## 6. 12306 trains (no login) and Fliggy FlyAI
+
+12306: no account needed for queries. In the agent browser open
+kyfw.12306.cn/otn/leftTicket/init for cookies, call the probe
+/otn/leftTicket/queryZ to learn the current query endpoint name
+(it changes; never hardcode), then query trains/remaining tickets
+with date + station codes from the official station_name.js.
+Filter same-city stations. The fare endpoint may return empty;
+get fares from Ctrip Wendao. Buying always stays with the user's
+own 12306 account. Respect IP rate limits.
+
+Fliggy: official FlyAI CLI (@fly-ai/flyai-cli). Audit the package
+before installing. Without a key it runs in trial mode with
+masked prices. Key signup at flyai.open.fliggy.com (Taobao login).
+Warning: FlyAI signing needs the raw key, so vault surrogate
+injection fails with 401. Options: trial mode, or — only with the
+user's explicit approval after explaining the risk — plaintext key
+in ~/.flyai/config.json with chmod 600, revocable by deleting the
+key in the console. Never ask for the key in chat; accept it via
+secure entry or file upload, then delete the upload.
+
+## 7. What stays unavailable
 
 - 12306 ticket buying/refunds (identity verification is the
   user's), Alipay / WeChat Pay and mini-programmes, phone calls
@@ -144,7 +165,7 @@ pretending access exists.
   or the user, and verify any claimed result with evidence
   (see SKILL.md).
 
-## 7. After setup
+## 8. After setup
 
 - Record dated results in `references/platform-access-notes.md`:
   what was actually read, what blocked, what remains unverified.
