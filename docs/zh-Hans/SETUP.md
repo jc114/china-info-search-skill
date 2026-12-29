@@ -56,13 +56,27 @@
 2. 向用户拿码。如果自动入码失败，用户可以在即时浏览器重新输入。
 3. 验证：账户页、订单记录和产品搜索连价格加载到。购买需要明确同意连总额。
 
-## 5. 仍然不可用的
+## 5. 携程问道 API（酒店、机票、火车）
+
+1. 用户用个人携程账户登录 ctrip.com/wendao/openclaw，申请 API token（Beta，配额有限）。
+2. 用户将 token 输入安全凭据存储库。文档写明 token 放置位置是 JSON body；用 header/query 注入的保险库放不到那里 — 照用 bearer header 发送，并注意 API 没有 token 也会答（有限流风险）。永远不要将 token 放入对话或者文件。
+3. Helper：POST https://wendao-skill-prod.ctrip.com/skill/query，JSON 是 {"query": "<完整自然语言问题，包含城市／日期／人数／预算>", "source": "<agent 名称>"}。回应是 Markdown。只读：没有预订、付款、订单。
+4. 用真实查询验证（例如明天两个城市之间的火车），确认时间／价格有返回。做预订决定之前交叉核查，结果先当 `reported`。
+
+## 6. 12306 火车（免登录）和飞猪 FlyAI
+
+12306：查询不需要账户。在 agent 浏览器开 kyfw.12306.cn/otn/leftTicket/init 拿 cookies，调用探测 /otn/leftTicket/queryZ 了解现行查询 endpoint 名称（会变；永远不要写死），然后用日期＋官方 station_name.js 的车站代码查询火车／余票。过滤同城车站。票价 endpoint 可能返空；票价由携程问道拿。买票永远留给用户自己的 12306 账户。尊重 IP 限流。
+
+飞猪：官方 FlyAI CLI（@fly-ai/flyai-cli）。安装之前审计套件。没有 key 就用体验模式，价格会被遮住。在 flyai.open.fliggy.com 申请 key（淘宝登录）。警告：FlyAI 签名需要原始 key，所以保险库 surrogate 注入会以 401 失败。选择：体验模式，或者 — 只有用户在解释风险之后明确批准 — 将明文 key 放在 ~/.flyai/config.json 并 chmod 600，可以在控制台删 key 撤销。永远不要在对话要求 key；经安全输入或者文件上传接收，然后删走上传文件。
+
+## 7. 仍然不可用的
 
 - 12306 买票／退票（身份验证是用户的）、支付宝／微信支付和小程序、打电话去场地、即时排队／桌位供应。
 - 那些情况，准备 copy-paste 交接 prompt 给本地 AI 或者用户，并用证据验证任何声称结果（见 SKILL.md）。
 
-## 6. 设置之后
+## 8. 设置之后
 
 - 将有日期的结果记录在 `references/platform-access-notes.md`：实际读到什么、什么封住、什么仍然未核实。记录里面不要有个人资料。
 - Session 会过期。重新登录需要用户新短信码；这个是正常，不是设置失败。
+
 
