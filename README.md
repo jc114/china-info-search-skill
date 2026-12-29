@@ -1,5 +1,7 @@
 # China Info Search Skill
 
+English | [繁體中文](README.zh-Hant.md) | [简体中文](README.zh-Hans.md)
+
 A reusable skill that teaches an AI agent to research mainland China
 places, restaurants, attractions, transport, opening hours, prices,
 routes and local services from the sources locals actually use
