@@ -172,3 +172,51 @@ secure entry or file upload, then delete the upload.
   No personal data in that log.
 - Sessions expire. Re-login needs a fresh SMS code from the user;
   that is normal, not a failure of the setup.
+
+## Foreign users: no Chinese, no mainland number
+
+The skill still helps, but setup tiers shrink. Be honest about
+which tier is realistic before starting.
+
+What still works with zero setup:
+- The research method itself: source hierarchy, evidence
+  grading, branch disambiguation, conflict handling, booking
+  evidence rules, route recomputation. This alone prevents most
+  bad answers.
+- Amap place links for the user to open, Simplified Chinese
+  addresses to show a driver or hotel, phone numbers to call.
+- 12306 no-login train/remaining-ticket query (browser): no
+  account needed. Buying still needs the user's own account or
+  a third-party seller.
+- Ctrip Wendao may answer without a token; treat as unstable,
+  grade `reported`, never promise it.
+
+What needs accounts the user may not have:
+- Amap API key: registration and real-name verification are
+  mainland-oriented (Alipay/ID). A foreign user without those
+  usually cannot complete it. Fallback: browser maps and
+  reported-grade evidence, or a colleague with a key.
+- Ctrip Wendao token: needs a Ctrip account; signup and
+  verification may require a mainland number. Harder than it
+  looks; try the no-token query first, do not promise quota.
+- Fliggy FlyAI key: needs a Taobao/Fliggy account to open the
+  console. Foreign signup exists but verification, payment
+  binding and console language make this the toughest tier.
+  Trial mode masks prices. Skip unless the user already uses
+  Taobao.
+- Dianping/Meituan/Taobao browser logins: SMS to a mainland
+  number plus identity checks. Without one, do not attempt;
+  use search/official fallbacks at `reported` grade.
+
+Recommended foreign-user path:
+1. Method + fallbacks (no setup).
+2. 12306 query for trains.
+3. Ctrip Wendao no-token trial for hotels/flights, verified
+   against the booking page the user can actually pay on
+   (Trip.com, hotel site).
+4. Only if the user already has Taobao/Alipay/mainland number:
+   the full tiers above.
+
+Language: answer in the user's language, keep place names and
+addresses in Simplified Chinese for copy-paste, explain evidence
+grades in plain words (checked / reported / not checked).
