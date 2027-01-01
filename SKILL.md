@@ -240,3 +240,22 @@ verify trains on 12306 before buying.
 Xiaohongshu signed-in (verified 2027-01-01): SMS code login may trigger a Scan-to-verify QR step requiring the user's logged-in app within ~1 minute; coordinate readiness before refreshing. Signed-in search, full note text, comments and favourite counts load. Notes remain leads, never evidence; verify branch/hours/price on Amap/Dianping/official sources. No posting/liking/following without explicit instruction.
 
 QR verification process in practice: after SMS code, Xiaohongshu may show a Scan-to-verify QR code in the browser dialog (expires ~1 minute). The user screenshotted the QR code and loaded/scanned it in their logged-in Xiaohongshu app, confirmed there, and the browser session completed sign-in. Coordinate first: ask the user to open the app and say ready, then refresh the QR code, so it does not expire before they capture it. If expired, click the QR code to refresh and repeat. Never ask for the user's app password.
+
+## Xiaohongshu search technique
+
+Signed-in search is a lead generator, not evidence. Use it well:
+- Query in Simplified Chinese: city + district + need, e.g.
+  珠海香洲区早茶， 佛山千灯湖按摩. Add 避雷 / 避坑 to surface
+  warnings, 本地人 / 土著 for local picks, latest year for
+  seasonal conditions.
+- Check note date before trusting prices, queues or closures;
+  old notes describe a different season/year. Prefer recent
+  notes and say the date when citing one.
+- Read comments: corrections, closures and price changes often
+  appear there first. A note with many saves but critical
+  comments is a warning, not a recommendation.
+- Cross-check every named place on Amap (address, hours, open
+  status) and Dianping (rating, per-person price, queue)
+  before recommending. Note claims stay `reported` at best.
+- Sponsored/探店 notes are common; treat superlatives as
+  advertising until an independent source agrees.
