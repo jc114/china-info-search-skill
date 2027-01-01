@@ -238,3 +238,5 @@ verify trains on 12306 before buying.
    state query time. Buying stays with user's own account.
 
 Xiaohongshu signed-in (verified 2027-01-01): SMS code login may trigger a Scan-to-verify QR step requiring the user's logged-in app within ~1 minute; coordinate readiness before refreshing. Signed-in search, full note text, comments and favourite counts load. Notes remain leads, never evidence; verify branch/hours/price on Amap/Dianping/official sources. No posting/liking/following without explicit instruction.
+
+QR verification process in practice: after SMS code, Xiaohongshu may show a Scan-to-verify QR code in the browser dialog (expires ~1 minute). The user screenshotted the QR code and loaded/scanned it in their logged-in Xiaohongshu app, confirmed there, and the browser session completed sign-in. Coordinate first: ask the user to open the app and say ready, then refresh the QR code, so it does not expire before they capture it. If expired, click the QR code to refresh and repeat. Never ask for the user's app password.
