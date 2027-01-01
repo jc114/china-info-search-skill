@@ -236,3 +236,5 @@ verify trains on 12306 before buying.
    in each row carries fares even when fare endpoint is empty.
    Grade trains/times/availability `verified` at query time;
    state query time. Buying stays with user's own account.
+
+Xiaohongshu signed-in (verified 2027-01-01): SMS code login may trigger a Scan-to-verify QR step requiring the user's logged-in app within ~1 minute; coordinate readiness before refreshing. Signed-in search, full note text, comments and favourite counts load. Notes remain leads, never evidence; verify branch/hours/price on Amap/Dianping/official sources. No posting/liking/following without explicit instruction.
